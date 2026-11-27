@@ -8,31 +8,30 @@ from adafruit_hid.keycode import Keycode
 # Inicializa o teclado USB HID
 kbd = Keyboard(usb_hid.devices)
 
-# Pinos GPIO ligados aos 9 switches (GP5 a GP13)
+# Pinos GPIO na ordem exata das teclas 1 a 9 (layout Numpad)
 BUTTON_PINS = [
-    board.GP5,
-    board.GP6,
-    board.GP7,
-    board.GP8,
-    board.GP9,
-    board.GP10,
-    board.GP11,
-    board.GP12,
-    board.GP13
+    board.GP5,   # Tecla 1 -> F13
+    board.GP8,   # Tecla 2 -> F14
+    board.GP22,  # Tecla 3 -> F15
+    board.GP6,   # Tecla 4 -> F16
+    board.GP9,   # Tecla 5 -> F17
+    board.GP21,  # Tecla 6 -> F18
+    board.GP7,   # Tecla 7 -> F19
+    board.GP10,  # Tecla 8 -> F20
+    board.GP15   # Tecla 9 -> F21
 ]
 
 # Teclas virtuais enviadas ao PC (F13 a F21)
-# Úteis para OBS, Discord ou Premiere pois não entram em conflito com o teclado físico
 KEY_MAP = [
-    Keycode.F13,
-    Keycode.F14,
-    Keycode.F15,
-    Keycode.F16,
-    Keycode.F17,
-    Keycode.F18,
-    Keycode.F19,
-    Keycode.F20,
-    Keycode.F21
+    Keycode.F13,  # Tecla 1
+    Keycode.F14,  # Tecla 2
+    Keycode.F15,  # Tecla 3
+    Keycode.F16,  # Tecla 4
+    Keycode.F17,  # Tecla 5
+    Keycode.F18,  # Tecla 6
+    Keycode.F19,  # Tecla 7
+    Keycode.F20,  # Tecla 8
+    Keycode.F21   # Tecla 9
 ]
 
 # Configura cada pino como entrada com resistor Pull-Up interno
